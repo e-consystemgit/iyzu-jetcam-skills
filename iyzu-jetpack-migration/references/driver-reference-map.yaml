@@ -1,0 +1,41 @@
+# Driver reference groups for stage 6.
+# Paths are relative to source/nvidia-oot/drivers/media/i2c in each release. Evidence for choosing the
+# reference driver to diff with `scripts/porting.py diff`; never a replacement for classification evidence.
+schema: 1
+groups:
+  direct-yuv-mcu:
+    primary: [ar1335_common.c, ar1335.h, mcu_firmware.h]
+    firmware_examples: [e-CAM130_CUOAGX_mcu_fw.bin, e-CAM130A_CUXVR_mcu_fw.bin]
+    condition: Direct V4L2 registration plus YUV and MCU evidence
+  raw-tegracam:
+    primary: [nv_imx219.c, imx219_mode_tbls.h]
+    alternatives: [nv_imx477.c, imx477_mode_tbls.h, nv_imx185.c, imx185_mode_tbls.h, nv_imx274.c, imx274_mode_tbls.h, nv_imx318.c, imx318_mode_tbls.h, nv_ov5693.c, ov5693_mode_tbls.h]
+    condition: Tegracam plus confirmed RAW Bayer and NVIDIA ISP context
+  raw-ar0234:
+    primary: [nv_ar0234.c, ar0234_mode_tbls.h]
+    condition: RAW tegracam architecture; sensor name alone is insufficient
+  hawk-owl:
+    primary: [nv_hawk_owl.c, hawk_owl_mode_tbls.h]
+    condition: Matching Hawk-Owl topology
+  raw-gmsl-hdr:
+    primary: [nv_imx390.c, imx390_mode_tbls.h]
+    condition: Matching controls and SerDes topology
+  serdes:
+    primary: [max9295.c, max9296.c, max96712.c, max96712.h, max929x.c, max929x.h]
+    condition: Actual customer dependencies; check per-release file availability
+  bridge:
+    primary: [lt6911uxc.c]
+    condition: Bridge device; tegracam does not prove RAW
+  gpio-mux:
+    primary: [pca9570.c, virtual_i2c_mux.c]
+    condition: Matching dependency
+build_reference: Makefile
+excluded_defaults: [nv_imx390_archived.c]
+validated_examples:   # products whose classification was confirmed in earlier ports
+  e-CAM25_CUONX_6.2.1:
+    group: direct-yuv-mcu
+    pixels: UYVY verified in source
+  e-CAM80_CUONX:
+    group: raw-tegracam
+    secondary_protocol_reference: ar1335_common.c
+    pixels: RAW supplied by user; exact Bayer order and depth unresolved

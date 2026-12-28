@@ -1,0 +1,8 @@
+IYZU_JetPack_Migration (iyzu-jetpack-migration) 1.0.0
+Copyright 2026 e-con Systems
+
+Licensed under the Apache License, Version 2.0 (see LICENSE.txt).
+
+This product includes OOT reference patches (references/oot/) derived from NVIDIA Jetson Linux
+out-of-tree kernel sources and the Linux kernel. Those patches are licensed under the GNU General
+Public License, version 2 (GPL-2.0), not under the Apache License. See THIRD_PARTY_NOTICES.md.

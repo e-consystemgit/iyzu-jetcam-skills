@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "library": "references/oot",
+  "patches": [
+    {
+      "id": "L4T36.3.0_JP6.0_oot.patch",
+      "path": "L4T36.3.0/L4T36.3.0_JP6.0_oot.patch",
+      "sha256": "c10c11cd9b1c86c6e5b139e79ab3b6513efa3d636a557206f559a87141d21a31",
+      "size": 12345,
+      "normalized_sha256": "f4314660e03f30c99a4ec0ec48538ffc1cbd8b9a0cf1ca19a814d96da318725f",
+      "label": {
+        "l4t": "36.3.0",
+        "jp": "6.0"
+      },
+      "hunks": 21,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/tegracam",
+        "camera/vi",
+        "rtcpu/capture-ivc"
+      ],
+      "functions": {
+        "Makefile": [
+          "help:",
+          "nvidia-dtbs-clean:",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "ifeq"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops =",
+          "tegra_channel_default_ioctl",
+          "tegra_channel_fmt_align"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "rel_buf:",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "vi5_capture_dequeue",
+          "vi5_channel_setup_queue"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": [
+          "struct tegra_capture_ivc_cb_ctx {"
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": [
+          "(file start)",
+          "tegra_capture_ivc_notify_chan_id",
+          "tegra_capture_ivc_probe",
+          "tegra_capture_ivc_unregister_control_cb"
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: VIDIOC_S_PARM/G_PARM (multiple frame rates), bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM",
+        "capture-ivc-priv.h: per-channel semaphore with timeout when acquiring capture-ivc channel ids",
+        "capture-ivc.c: per-channel semaphore with timeout when acquiring capture-ivc channel ids"
+      ],
+      "base_blobs": {
+        "Makefile": "5499ee7",
+        "nvidia-oot/Makefile": "de4f6b1",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "240daa9",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "91f8d5f",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "7b16dca",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "1d0c113",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": "e503f0a",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": "14e1ba3"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "developer-attested",
+        "attested_by": "package owner (user statement 2026-12-09)",
+        "time": "2026-12-09T15:19:07",
+        "detail": "e-con developer states this OOT patch was verified on L4T 36.3.0 (verification records held by e-con, not in this library)",
+        "previous": {
+          "level": "baseline-blob-match-unverified-tree",
+          "detail": "pre-image blobs match 8/8 files of the baseline tree (tree has no release file: its version is unverified)"
+        }
+      },
+      "source_l4t": "36.3.0",
+      "source_jetpack": "6.0",
+      "kernel_line": "5.15",
+      "provenance": {
+        "original_filename": "L4T36.3.0_JP6.0_oot.patch",
+        "original_sha256": "c10c11cd9b1c86c6e5b139e79ab3b6513efa3d636a557206f559a87141d21a31",
+        "original_mtime": "2024-05-28",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "historical-reference",
+      "validations": [],
+      "notes": [
+        "identical content (ignoring index/line numbers) to L4T36.4.3_JP6.1.0_oot.patch"
+      ],
+      "source_jetpack_evidence": "public-release-info"
+    },
+    {
+      "id": "L4T36.4.0_JP6.1_oot.patch",
+      "path": "L4T36.4.0/L4T36.4.0_JP6.1_oot.patch",
+      "sha256": "076f3099d04628ebf3b3231803df8a2d98b36b745d5ff0347f81da5da983409c",
+      "size": 12209,
+      "normalized_sha256": "07c7ce980809413d616043ae1a4f5efddbf2cd831f37961bded13f1176ab8dde",
+      "label": {
+        "l4t": "36.4.0",
+        "jp": "6.1"
+      },
+      "hunks": 21,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/tegracam",
+        "camera/vi",
+        "rtcpu/capture-ivc"
+      ],
+      "functions": {
+        "Makefile": [
+          "help:",
+          "nvidia-dtbs-clean:",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "ifeq"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops =",
+          "tegra_channel_default_ioctl",
+          "tegra_channel_fmt_align"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "rel_buf:",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "vi5_capture_dequeue",
+          "vi5_channel_setup_queue"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": [
+          "struct tegra_capture_ivc_cb_ctx {"
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": [
+          "(file start)",
+          "tegra_capture_ivc_notify_chan_id",
+          "tegra_capture_ivc_probe",
+          "tegra_capture_ivc_unregister_control_cb"
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: VIDIOC_S_PARM/G_PARM (multiple frame rates), bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM",
+        "capture-ivc-priv.h: per-channel semaphore with timeout when acquiring capture-ivc channel ids",
+        "capture-ivc.c: per-channel semaphore with timeout when acquiring capture-ivc channel ids"
+      ],
+      "base_blobs": {
+        "Makefile": "ad7dc07",
+        "nvidia-oot/Makefile": "de4f6b1",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "240daa9",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "6f98c64",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "c6093a7",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "1d0c113",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": "e503f0a",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": "14e1ba3"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "developer-attested",
+        "attested_by": "package owner (user statement 2026-12-09)",
+        "time": "2026-12-09T15:19:07",
+        "detail": "e-con developer states this OOT patch was verified on L4T 36.4.0 (verification records held by e-con, not in this library)",
+        "previous": {
+          "level": "label-only",
+          "detail": "version from the filename label only (not verified)"
+        }
+      },
+      "source_l4t": "36.4.0",
+      "source_jetpack": "6.1",
+      "kernel_line": "5.15",
+      "provenance": {
+        "original_filename": "L4T36.4.0_JP6.1_oot.patch",
+        "original_sha256": "076f3099d04628ebf3b3231803df8a2d98b36b745d5ff0347f81da5da983409c",
+        "original_mtime": "2024-12-05",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "historical-reference",
+      "validations": [],
+      "notes": [],
+      "source_jetpack_evidence": "public-release-info"
+    },
+    {
+      "id": "L4T36.4.3_JP6.1.0_oot.patch",
+      "path": "L4T36.4.3/L4T36.4.3_JP6.1.0_oot.patch",
+      "sha256": "2035282b28c86b04a5058863859d04f6fd79c2cc4955e587c0a66b1a10fdf36b",
+      "size": 12345,
+      "normalized_sha256": "f4314660e03f30c99a4ec0ec48538ffc1cbd8b9a0cf1ca19a814d96da318725f",
+      "label": {
+        "l4t": "36.4.3",
+        "jp": "6.1.0"
+      },
+      "hunks": 21,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/tegracam",
+        "camera/vi",
+        "rtcpu/capture-ivc"
+      ],
+      "functions": {
+        "Makefile": [
+          "help:",
+          "nvidia-dtbs-clean:",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "ifeq"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops =",
+          "tegra_channel_default_ioctl",
+          "tegra_channel_fmt_align"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "rel_buf:",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "vi5_capture_dequeue",
+          "vi5_channel_setup_queue"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": [
+          "struct tegra_capture_ivc_cb_ctx {"
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": [
+          "(file start)",
+          "tegra_capture_ivc_notify_chan_id",
+          "tegra_capture_ivc_probe",
+          "tegra_capture_ivc_unregister_control_cb"
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: VIDIOC_S_PARM/G_PARM (multiple frame rates), bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM",
+        "capture-ivc-priv.h: per-channel semaphore with timeout when acquiring capture-ivc channel ids",
+        "capture-ivc.c: per-channel semaphore with timeout when acquiring capture-ivc channel ids"
+      ],
+      "base_blobs": {
+        "Makefile": "5499ee7",
+        "nvidia-oot/Makefile": "de4f6b1",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "240daa9",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "91f8d5f",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "7b16dca",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "1d0c113",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": "e503f0a",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": "14e1ba3"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "developer-attested",
+        "attested_by": "package owner (user statement 2026-12-09)",
+        "time": "2026-12-09T15:19:07",
+        "detail": "e-con developer states this OOT patch was verified on L4T 36.4.3 (verification records held by e-con, not in this library)",
+        "previous": {
+          "level": "baseline-blob-match-unverified-tree",
+          "detail": "pre-image blobs match 8/8 files of the baseline tree (tree has no release file: its version is unverified)"
+        }
+      },
+      "source_l4t": "36.4.3",
+      "source_jetpack": "6.2",
+      "kernel_line": "5.15",
+      "provenance": {
+        "original_filename": "L4T36.4.3_JP6.1.0_oot.patch",
+        "original_sha256": "2035282b28c86b04a5058863859d04f6fd79c2cc4955e587c0a66b1a10fdf36b",
+        "original_mtime": "2025-10-16",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "historical-reference",
+      "validations": [],
+      "notes": [
+        "identical content to L4T36.3.0_JP6.0_oot.patch",
+        "label pairs L4T 36.4.3 with JP 6.1.0; NVIDIA public release info maps L4T 36.4.3 to JP 6.2 (label conflict)"
+      ],
+      "source_jetpack_evidence": "public-release-info"
+    },
+    {
+      "id": "L4T36.4.4_JP6.2.1_oot.patch",
+      "path": "L4T36.4.4/L4T36.4.4_JP6.2.1_oot.patch",
+      "sha256": "fa8196fc75d6fb5811d64471c724d60a94c08d1abb328b542da8d01131aafb46",
+      "size": 15875,
+      "normalized_sha256": "da89a77d838a1ef74e90e323fe7c34fbe5f9f1e152bfe196107b768a0a164485",
+      "label": {
+        "l4t": "36.4.4",
+        "jp": "6.2.1"
+      },
+      "hunks": 28,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/i2c/max96712.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/sensor_common",
+        "camera/tegracam",
+        "camera/vi",
+        "media/i2c",
+        "rtcpu/capture-ivc"
+      ],
+      "functions": {
+        "Makefile": [
+          "help:",
+          "nvidia-dtbs-clean:",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "ifeq"
+        ],
+        "nvidia-oot/drivers/media/i2c/max96712.c": [
+          "max96712_debugfs_init",
+          "max96712_power_on",
+          "max96712_probe",
+          "max96712_read_reg_Dser",
+          "max96712_remove",
+          "static const struct file_operations max96712_debugfs_fops = "
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c": [
+          "extract_pixel_format"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "static const struct v4l2_ioctl_ops tegra_channel_ioctl_ops =",
+          "tegra_channel_fmt_align",
+          "tegra_channel_ring_buffer"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "rel_buf:",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "vi5_capture_dequeue"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": [
+          "struct tegra_capture_ivc_cb_ctx {"
+        ],
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": [
+          "(file start)",
+          "tegra_capture_ivc_notify_chan_id",
+          "tegra_capture_ivc_probe",
+          "tegra_capture_ivc_unregister_control_cb"
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "max96712.c: changes in max96712_debugfs_init, max96712_power_on, max96712_probe, max96712_read_reg_Dser, max96712_remove, static const struct file_operations max96712_debugfs_fops = ",
+        "sensor_common.c: i2c device config",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: buffer timestamp for synchronization, bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM",
+        "capture-ivc-priv.h: per-channel semaphore with timeout when acquiring capture-ivc channel ids",
+        "capture-ivc.c: per-channel semaphore with timeout when acquiring capture-ivc channel ids"
+      ],
+      "base_blobs": {
+        "Makefile": "ad7dc07",
+        "nvidia-oot/Makefile": "de4f6b1",
+        "nvidia-oot/drivers/media/i2c/max96712.c": "8e237ee",
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c": "92cc2fd",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "240daa9",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "46ecdb1",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "c6093a7",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "1d0c113",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h": "e503f0a",
+        "nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c": "14e1ba3"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "developer-attested",
+        "attested_by": "package owner (user statement 2026-12-09)",
+        "time": "2026-12-09T15:19:08",
+        "detail": "e-con developer states this OOT patch was verified on L4T 36.4.4 (verification records held by e-con, not in this library)",
+        "previous": {
+          "level": "label-only",
+          "detail": "version from the filename label only (not verified)"
+        }
+      },
+      "source_l4t": "36.4.4",
+      "source_jetpack": "6.2.1",
+      "kernel_line": "5.15",
+      "provenance": {
+        "original_filename": "L4T36.4.4_JP6.2.1_oot.patch",
+        "original_sha256": "fa8196fc75d6fb5811d64471c724d60a94c08d1abb328b542da8d01131aafb46",
+        "original_mtime": "2025-09-11",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "historical-reference",
+      "validations": [],
+      "notes": [
+        "byte-identical to the e-CAM212_CUONX R02 package OOT patch, whose package label says L4T 36.4.3 (label conflict)"
+      ],
+      "source_jetpack_evidence": "public-release-info"
+    },
+    {
+      "id": "L4T36.5.0_JP6.2.2_oot.patch",
+      "path": "L4T36.5.0/L4T36.5.0_JP6.2.2_oot.patch",
+      "sha256": "d1593d0d5bf9c52c15518c3d206142db9374a482bbc99fe7c74e8ca426cd31b5",
+      "size": 13579,
+      "normalized_sha256": "fb2429781fb9c777141684eead5cfcafd8ee16a61750bad7f794ef4bc0e7649b",
+      "label": {
+        "l4t": "36.5.0",
+        "jp": "6.2.2"
+      },
+      "hunks": 23,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/i2c/max96712.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/tegracam",
+        "camera/vi",
+        "media/i2c"
+      ],
+      "functions": {
+        "Makefile": [
+          "help:",
+          "nvidia-dtbs-clean:",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "ifeq"
+        ],
+        "nvidia-oot/drivers/media/i2c/max96712.c": [
+          "max96712_debugfs_init",
+          "max96712_power_on",
+          "max96712_probe",
+          "max96712_read_reg_Dser",
+          "max96712_remove",
+          "static const struct file_operations max96712_debugfs_fops = "
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "tegra_channel_fmt_align",
+          "tegra_channel_ring_buffer"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "rel_buf:",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "uncorr_err:",
+          "vi5_capture_dequeue",
+          "vi5_channel_error_recover"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "max96712.c: changes in max96712_debugfs_init, max96712_power_on, max96712_probe, max96712_read_reg_Dser, max96712_remove, static const struct file_operations max96712_debugfs_fops = ",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: buffer timestamp for synchronization, bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM"
+      ],
+      "base_blobs": {
+        "Makefile": "c09cfb3",
+        "nvidia-oot/Makefile": "de4f6b1",
+        "nvidia-oot/drivers/media/i2c/max96712.c": "8e237ee",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "240daa9",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "37c5383",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "90e4603",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "4baafc7"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "developer-attested",
+        "attested_by": "package owner (user statement 2026-12-09)",
+        "time": "2026-12-09T15:19:08",
+        "detail": "e-con developer states this OOT patch was verified on L4T 36.5.0 (verification records held by e-con, not in this library)",
+        "previous": {
+          "level": "label-only",
+          "detail": "version from the filename label only (not verified)"
+        }
+      },
+      "source_l4t": "36.5.0",
+      "source_jetpack": "6.2.2",
+      "kernel_line": "5.15",
+      "provenance": {
+        "original_filename": "L4T36.5.0_JP6.2.2_oot.patch",
+        "original_sha256": "d1593d0d5bf9c52c15518c3d206142db9374a482bbc99fe7c74e8ca426cd31b5",
+        "original_mtime": "2026-03-31",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "historical-reference",
+      "validations": [],
+      "notes": [
+        "L4T 36.5.0 / JP 6.2.2 pairing is label-only"
+      ],
+      "source_jetpack_evidence": "label-only"
+    },
+    {
+      "id": "L4T39.2.0_JP7.2.0_oot.patch",
+      "path": "L4T39.2.0/L4T39.2.0_JP7.2.0_oot.patch",
+      "sha256": "bfe11f4d84d37b06c31a5b5ea48e6258ed35e3c33165646c56e9335d2f026f07",
+      "size": 14929,
+      "normalized_sha256": "85e02be7da270985470d96c8d63840ce7493094d4350673a391042506cd2df45",
+      "label": {
+        "l4t": "39.2.0",
+        "jp": "7.2.0"
+      },
+      "hunks": 23,
+      "modified_files": [
+        "Makefile",
+        "nvidia-oot/Makefile",
+        "nvidia-oot/drivers/media/i2c/max96712.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h"
+      ],
+      "subsystems": [
+        "build-system",
+        "camera/sensor_common",
+        "camera/tegracam",
+        "camera/vi",
+        "media/i2c"
+      ],
+      "functions": {
+        "Makefile": [
+          "conftest-clean:",
+          "help:",
+          "ifneq",
+          "nvidia-oot: conftest hwpm"
+        ],
+        "nvidia-oot/Makefile": [
+          "LINUXINCLUDE += -I$(srctree.nvidia-oot)/include"
+        ],
+        "nvidia-oot/drivers/media/i2c/max96712.c": [
+          "max96712_debugfs_init",
+          "max96712_power_on",
+          "max96712_probe",
+          "max96712_read_reg_Dser",
+          "max96712_remove",
+          "static const struct file_operations max96712_debugfs_fops = "
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c": [
+          "sensor_common_init_i2c_device_config"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": [
+          "tegracam_set_ctrls"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": [
+          "tegra_channel_fmt_align",
+          "tegra_channel_ring_buffer"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": [
+          "(file start)",
+          "static const struct v4l2_ctrl_config vi5_custom_ctrls[] = {",
+          "static const struct v4l2_ctrl_ops vi5_ctrl_ops = {",
+          "uncorr_err:",
+          "vi5_capture_dequeue"
+        ],
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": [
+          "static const struct tegra_video_format vi5_video_formats[] ="
+        ]
+      },
+      "functionality": [
+        "Makefile: adds a sensor-driver build target that builds the e-con sensor drivers (optional PWM_MCU helper)",
+        "nvidia-oot/Makefile: defines CONFIG_VIDEO_ECAM for the OOT build",
+        "max96712.c: changes in max96712_debugfs_init, max96712_power_on, max96712_probe, max96712_read_reg_Dser, max96712_remove, static const struct file_operations max96712_debugfs_fops = ",
+        "sensor_common.c: i2c device config honours i2c-mux deselect-on-exit (CONFIG_VIDEO_ECAM)",
+        "tegracam_ctrls.c: control handling in tegracam_set_ctrls guarded by CONFIG_VIDEO_ECAM",
+        "channel.c: buffer timestamp for synchronization, bytesperline alignment under CONFIG_VIDEO_ECAM",
+        "vi5_fops.c: e-con stream monitor / frame-error tracking",
+        "vi5_formats.h: format table entries guarded by CONFIG_VIDEO_ECAM"
+      ],
+      "base_blobs": {
+        "Makefile": "537733a9d",
+        "nvidia-oot/Makefile": "14af8aaab",
+        "nvidia-oot/drivers/media/i2c/max96712.c": "8e237eef0",
+        "nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c": "3d86b3dfc",
+        "nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c": "56082a9c8",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c": "33700bb32",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c": "69d76521b",
+        "nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h": "d0403936b"
+      },
+      "ordering": "standalone: apply with -p1 inside Linux_for_Tegra/source; no dependency on another bundled patch known",
+      "version_evidence": {
+        "level": "baseline-blob-verified",
+        "detail": "pre-image blobs match 8/8 files of the baseline tree (tree release L4T 39.2.0)"
+      },
+      "source_l4t": "39.2.0",
+      "source_jetpack": "7.2",
+      "kernel_line": "6.8",
+      "provenance": {
+        "original_filename": "L4T39.2.0_JP7.2.0_oot.patch",
+        "original_sha256": "bfe11f4d84d37b06c31a5b5ea48e6258ed35e3c33165646c56e9335d2f026f07",
+        "original_mtime": "2026-07-27",
+        "added": "2026-12-09T13:55:24",
+        "added_by": "import 2026-12-09 (user request: bundle OOT references)",
+        "source": "e-con Systems OOT patch collection (workspace oot_references/), imported into the skill library 2026-12-09"
+      },
+      "support_status": "baseline-validated",
+      "validations": [
+        {
+          "time": "2026-12-09T13:55:24",
+          "baseline": "workspace:bsps/7.2/Linux_for_Tegra/source",
+          "baseline_release": "39.2.0",
+          "baseline_blob_match": 1.0,
+          "applies_fuzz0": true,
+          "by": "import 2026-12-09",
+          "result": "PASS"
+        }
+      ],
+      "notes": [],
+      "source_jetpack_evidence": "local-bsp-verified"
+    }
+  ],
+  "updated": "2026-12-09T15:19:08"
+}

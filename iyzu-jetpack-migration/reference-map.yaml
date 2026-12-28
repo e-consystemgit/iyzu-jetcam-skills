@@ -1,0 +1,67 @@
+# iyzu-jetpack-migration reference map
+# evidence levels:
+#   local-bsp-verified  : read from an actual BSP in this workspace (nv_tegra_release + kernel Makefile)
+#   public-release-info : NVIDIA public release notes; NOT verified locally -> re-verify from the user's BSP
+#   label-only          : only a patch filename says so; treat as unverified
+# The authoritative target identity is ALWAYS the user's base BSP (scripts/bsp_init.py). Nothing in
+# this file is a workflow dependency: scripts use it only to label detected releases and to report
+# label conflicts. Unknown releases are handled as NEW releases.
+# Paths below are relative to the workspace ($ECON_PORTING_WORKSPACE or ~/econ-porting-workspace).
+schema: 3
+
+releases:
+  "36.3.0": {jetpack: "6.0",   kernel: "5.15", evidence: public-release-info}
+  "36.4.0": {jetpack: "6.1",   kernel: "5.15", evidence: public-release-info}
+  "36.4.3": {jetpack: "6.2",   kernel: "5.15", evidence: public-release-info}
+  "36.4.4": {jetpack: "6.2.1", kernel: "5.15", evidence: public-release-info}
+  "36.5.0": {jetpack: "6.2.2", kernel: "5.15", evidence: label-only}
+  "39.2.0": {jetpack: "7.2",   kernel: "6.8",  evidence: local-bsp-verified,
+             local_bsp: "bsps/7.2/Linux_for_Tegra", kernel_release: "6.8.12-1021-tegra",
+             toolchain: "bsps/7.2/x-tools/aarch64-none-linux-gnu (gcc 13.2.0, crosstool-NG 1.26.0)"}
+# Source-only tree bsps/jp6.0-sources-partial: kernel 5.15.136 + nvidia-oot sources, NO release file;
+# its "JP6.0" label is a directory name only (not evidence). Used for analysis tests only.
+# Releases not listed (e.g. JP 7.0/7.1 or anything newer) are NEW-release cases
+# (references/03-oot-migration.md) and need the user's BSP.
+
+# Patch-only OOT knowledge base: BUNDLED in the skill at references/oot/ (catalogue: references/oot/patch-index.json,
+# interface: scripts/oot_library.py). Versions there are established by evidence (pre-image blobs vs a BSP with a
+# release file); filename labels are untrusted. The index is authoritative; this section only points to it.
+historical_oot_patches:
+  dir: references/oot            # relative to the skill directory (no workspace or external repository needed)
+  index: references/oot/patch-index.json
+  established_versions: ["39.2.0"]   # baseline-blob-verified; all others are under references/oot/unverified/
+
+# OOT files e-con patches historically touch (from historical patches; evidence only).
+oot_touch_points:
+  - Makefile                                                   # sensor-driver target, CONFIG_VIDEO_ECAM
+  - nvidia-oot/Makefile                                        # -DCONFIG_VIDEO_ECAM
+  - nvidia-oot/drivers/media/i2c/max96712.c                    # GMSL deserializer hooks
+  - nvidia-oot/drivers/media/platform/tegra/camera/sensor_common.c
+  - nvidia-oot/drivers/media/platform/tegra/camera/tegracam_ctrls.c
+  - nvidia-oot/drivers/media/platform/tegra/camera/vi/channel.c
+  - nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_fops.c   # econ stream monitor exports
+  - nvidia-oot/drivers/media/platform/tegra/camera/vi/vi5_formats.h
+  - nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc.c          # upstream in R39.2.0 (verified)
+  - nvidia-oot/drivers/platform/tegra/rtcpu/capture-ivc-priv.h     # upstream in R39.2.0 (verified)
+
+# Device tree: observed on R39.2.0 (examples; the workflow discovers dirs, targets and base DTBs
+# from the target BSP: bsp_init.py dt_overlay_dirs_all, source/Makefile, board .conf DTB_FILE)
+dt_observed:
+  "39.2.0":
+    overlay_dir: source/hardware/nvidia/t23x/nv-public/overlay
+    build: "make -C source dtbs (-> nvidia-dtbs; KERNEL_HEADERS/KERNEL_OUTPUT required)"
+    base_dtbs_p3767_p3768: [tegra234-p3768-0000+p3767-0000-nv.dtb, tegra234-p3768-0000+p3767-0005-nv.dtb,
+                            tegra234-p3768-0000+p3767-0000-nv-super.dtb, tegra234-p3768-0000+p3767-0005-nv-super.dtb]
+
+# Platforms (examples; flash_plan.py resolves the actual .conf chain from the staged BSP and the
+# NVIDIA flash skill's platform catalogue is authoritative for module/carrier -> conf)
+platforms:
+  orin-nx-nano-devkit: {module: p3767, carrier: p3768, configs: "jetson-orin-nano-devkit*.conf, p3768-0000-p3767-0000-a0*.conf"}
+  agx-orin-devkit:     {module: p3701, carrier: p3737, configs: "jetson-agx-orin-devkit*.conf"}
+  agx-thor-devkit:     {module: p3834, carrier: p3971/p4071, configs: "jetson-agx-thor-devkit.conf"}
+
+# Driver reference groups (stage 6), part of this skill
+driver_reference_map: references/driver-reference-map.yaml
+
+# Other skills (read-only; discovered under ~/.claude/skills)
+flash_skill: ~/.claude/skills/jetson-flash-image/SKILL.md                        # NVIDIA; owns flashing
